@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف استنتاج سري — 221B & CBI</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Arabic Fonts: Amiri & IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            desk: '#E6DEC8',
+            deskDark: '#D7CCB2',
+            paper: '#F4EFE6',
+            paperAged: '#EDE5D5',
+            ink: '#1D1B18',
+            inkMuted: '#575046',
+            crimson: '#8E1B20',
+            crimsonDark: '#681115',
+            brass: '#A67C37',
+            brassLight: '#C89F54',
+            sage: '#2C4F4D',
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            serif: ['"Amiri"', 'serif'],
+          },
+          boxShadow: {
+            'dossier': '0 18px 40px -12px rgba(29, 27, 24, 0.25), 0 4px 12px rgba(29, 27, 24, 0.1)',
+            'card': '0 6px 18px rgba(29, 27, 24, 0.09), 0 1px 3px rgba(29, 27, 24, 0.08)',
+            'wax': '0 8px 20px rgba(142, 27, 32, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tactile Paper Grain & Investigator's Desk Surface */
+    body {
+      background-color: #E6DEC8;
+      color: #1D1B18;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 252, 245, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 82% 88%, rgba(166, 124, 55, 0.12) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(29,27,24,0.015) 0px, rgba(29,27,24,0.015) 1px, transparent 1px, transparent 4px);
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
+
+    /* Stationery Sheet Styling */
+    .stationery-sheet {
+      background-color: #F4EFE6;
+      background-image:
+        linear-gradient(to bottom, rgba(166, 124, 55, 0.04), rgba(29, 27, 24, 0.03)),
+        radial-gradient(rgba(29, 27, 24, 0.035) 1px, transparent 0);
+      background-size: 100% 100%, 18px 18px;
+      border: 1px solid #CFC3AA;
+      position: relative;
+    }
+
+    /* Ruled Notebook Lines for Letter */
+    .ruled-letter {
+      background-color: #F8F4EC;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 35px,
+        rgba(44, 79, 77, 0.13) 36px
+      );
+      line-height: 36px;
+    }
+
+    /* Ink Stamp Effect */
+    .ink-stamp {
+      border: 2.5px solid #8E1B20;
+      color: #8E1B20;
+      transform: rotate(-4deg);
+      letter-spacing: 0.04em;
+      mix-blend-mode: multiply;
+    }
+
+    .ink-stamp-sage {
+      border: 2px solid #2C4F4D;
+      color: #2C4F4D;
+      transform: rotate(3deg);
+      mix-blend-mode: multiply;
+    }
+
+    /* Wax Seal Button */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #B5262C 0%, #8E1B20 65%, #5C0E12 100%);
+      box-shadow: 0 10px 22px rgba(104, 17, 21, 0.4), inset 0 2px 6px rgba(255, 220, 220, 0.35), inset 0 -3px 8px rgba(40, 4, 6, 0.6);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .wax-seal:hover {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: 0 14px 28px rgba(104, 17, 21, 0.5), inset 0 2px 6px rgba(255, 220, 220, 0.4);
+    }
+    .wax-seal:active {
+      transform: scale(0.96);
+    }
+
+    /* Teacup Steam Animation */
+    @keyframes gentleSteam {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      45% { opacity: 0.45; }
+      100% { transform: translateY(-18px) scaleX(1.2); opacity: 0; }
+    }
+    .steam-1 { animation: gentleSteam 3.4s infinite ease-in-out; }
+    .steam-2 { animation: gentleSteam 3.4s infinite ease-in-out 1.2s; }
+
+    /* Page Turn Transition */
+    .dossier-page {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .page-active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Polaroid Frame */
+    .polaroid-card {
+      background: #FAF7F0;
+      border: 1px solid #D5C9B1;
+      padding: 10px 10px 16px 10px;
+      box-shadow: 0 5px 14px rgba(29, 27, 24, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .polaroid-card:hover {
+      transform: translateY(-4px) rotate(0.8deg);
+      box-shadow: 0 12px 24px rgba(29, 27, 24, 0.14);
+      border-color: #A67C37;
+    }
+
+    /* Envelope Flap Animation */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Typewriter Cursor */
+    .type-cursor::after {
+      content: "│";
+      color: #8E1B20;
+      animation: blinkCursor 0.85s infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Vintage Vinyl Record & Brass Tonearm Animations */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spinVinyl 7s linear infinite;
+    }
+    .vinyl-paused {
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .tonearm-pivot {
+      transform-origin: 82% 18%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tonearm-resting {
+      transform: rotate(-24deg);
+    }
+    .tonearm-playing {
+      transform: rotate(0deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-crimson selection:text-paper">
+
+  <!-- Top Desk Utility Bar -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 z-20">
+    <!-- Case File Reference -->
+    <div class="flex items-center gap-2.5 bg-paper/90 border border-[#C9BC9F] px-3.5 py-1.5 rounded-lg shadow-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-crimson inline-block"></span>
+      <span class="text-xs font-semibold text-inkMuted tracking-wide">ملف رقم: <strong class="text-ink">CBI-221B</strong></span>
+    </div>
+
+    <!-- Interactive Desk Props: Patrick Jane's Teacup + Sound + Customize -->
+    <div class="flex items-center gap-2">
+      <!-- Floating Mini Vinyl Player Pill (Appears when envelope opens) -->
+      <button id="miniVinylBadge" type="button" onclick="toggleSongPlayback()"
+        class="hidden items-center gap-2 bg-ink text-paper hover:bg-crimson border border-brass px-3 py-1.5 rounded-lg shadow-sm transition text-xs font-medium">
+        <span id="miniVinylDisc" class="inline-block w-3.5 h-3.5 rounded-full border border-brass bg-crimson"></span>
+        <span id="miniVinylLabel" class="hidden md:inline">Die With A Smile</span>
+        <span id="miniVinylAction" class="font-bold text-brassLight">⏸</span>
+      </button>
+
+      <!-- Interactive Porcelain Teacup Prop -->
+      <button id="teacupPropBtn" type="button" title="انقري لارتشاف رشفة شاي على طريقة باتريك جين"
+        class="group relative flex items-center gap-2 bg-paper/90 hover:bg-paper border border-[#C9BC9F] hover:border-brass px-3 py-1.5 rounded-lg shadow-sm transition text-xs font-medium text-ink">
+        <svg class="w-5 h-5 text-sage group-hover:scale-110 transition-transform" viewBox="0 0 36 36" fill="none">
+          <path class="steam-1" d="M14 10 C13 7, 16 5, 15 2" stroke="#A67C37" stroke-width="1.5" stroke-linecap="round"/>
+          <path class="steam-2" d="M20 9 C19 6, 22 4, 21 1" stroke="#A67C37" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M8 14 H25 V20 C25 25 21 28 16.5 28 C12 28 8 25 8 20 V14 Z" fill="#FAF7F0" stroke="#2C4F4D" stroke-width="1.8"/>
+          <path d="M25 16 C28.5 16, 29 22, 24.5 23" stroke="#2C4F4D" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M5 29.5 H28" stroke="#A67C37" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="hidden sm:inline">فنجان باتريك</span>
+      </button>
+
+      <!-- Tactile Sound Toggle -->
+      <button id="soundToggleBtn" type="button"
+        class="flex items-center gap-1.5 bg-paper/90 hover:bg-paper border border-[#C9BC9F] hover:border-brass px-3 py-1.5 rounded-lg shadow-sm transition text-xs font-medium text-ink">
+        <span id="soundStatusIcon">🔇</span>
+        <span id="soundStatusText" class="hidden sm:inline">صوت الورق: مغلق</span>
+      </button>
+
+      <!-- Sender Customize / Export Button -->
+      <button id="openSenderModalBtn" type="button"
+        class="flex items-center gap-1.5 bg-ink text-paper hover:bg-crimson px-3 py-1.5 rounded-lg shadow-sm transition text-xs font-semibold">
+        <span>⚙️</span>
+        <span>تخصيص / حفظ كملف</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Teacup Easter-Egg Quote Toast -->
+  <div id="teacupQuoteToast" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 hidden max-w-md w-[92%] bg-paper border-2 border-brass rounded-xl p-3.5 shadow-dossier text-center">
+    <p id="teacupQuoteText" class="font-amiri text-base sm:text-lg text-ink leading-relaxed"></p>
+  </div>
+
+  <!-- Main Investigator's Desk Workspace -->
+  <main class="w-full max-w-3xl mx-auto px-4 py-5 flex-grow flex flex-col justify-center relative z-10">
+
+    <!-- Dossier Bookmark Tabs (Stages 1 to 3) -->
+    <nav id="dossierTabs" class="hidden grid-cols-3 gap-1.5 mb-0 px-2">
+      <div id="tab1" class="py-2 px-3 rounded-t-xl text-center text-xs sm:text-sm font-bold border border-b-0 transition bg-paper text-crimson border-[#CFC3AA]">
+        ١. القراءة الباردة
+      </div>
+      <div id="tab2" class="py-2 px-3 rounded-t-xl text-center text-xs sm:text-sm font-semibold border border-b-0 transition bg-deskDark/70 text-inkMuted border-[#C4B79C]">
+        ٢. خيوط الذاكرة
+      </div>
+      <div id="tab3" class="py-2 px-3 rounded-t-xl text-center text-xs sm:text-sm font-semibold border border-b-0 transition bg-deskDark/70 text-inkMuted border-[#C4B79C]">
+        ٣. كسر الختم
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- COVER: MANILA DOSSIER FOLDER WITH WAX SEAL                          -->
+    <!-- =================================================================== -->
+    <section id="page0" class="dossier-page page-active stationery-sheet rounded-2xl p-6 sm:p-10 shadow-dossier border-t-4 border-t-brass">
+      <!-- Top Folder Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5C9B1] pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-sage tracking-wider block">مكتب الاستنتاج والتحليل الذهني</span>
+          <span class="font-amiri text-lg text-inkMuted">قسم القضايا الاستثنائية — ملف رقم 1407</span>
+        </div>
+        <div class="ink-stamp px-3 py-1 rounded text-xs sm:text-sm font-extrabold select-none">
+          سري للغاية • ملف يوم ميلاد
+        </div>
+      </div>
+
+      <!-- Main Cover Title & Narrative -->
+      <div class="text-center max-w-xl mx-auto my-6">
+        <p class="text-xs sm:text-sm font-semibold text-brass mb-2">«أهلاً بكِ يا <span id="coverRecipientName" class="underline decoration-crimson/50 underline-offset-4">صاحبة الذهن الحاد</span>»</p>
+        <h1 class="font-amiri text-3xl sm:text-5xl font-bold text-ink leading-tight mb-5">
+          جلسة استنتاج خاصة...<br/>على طريقة باتريك جين
+        </h1>
+
+        <div class="bg-paperAged/90 border border-[#D4C7AE] rounded-xl p-5 text-right shadow-inner mb-8">
+          <p id="coverTypewriterText" class="text-ink text-base sm:text-lg leading-relaxed min-h-[5.5rem]"></p>
+        </div>
+
+        <!-- Interactive Crimson Wax Seal Button -->
+        <div class="flex flex-col items-center gap-3">
+          <button id="breakCoverSealBtn" type="button"
+            class="wax-seal w-24 h-24 rounded-full flex flex-col items-center justify-center text-paper border-2 border-[#B9383E] cursor-pointer group">
+            <span class="font-amiri text-2xl font-bold tracking-wider">افتحي</span>
+            <span class="text-[10px] opacity-85">الملف السري</span>
+          </button>
+          <span class="text-xs text-inkMuted">انقري على الختم الشمعي لبدء الجلسة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 1: COLD READING (3 TACTILE MICRO-TESTS + PROFILE)             -->
+    <!-- =================================================================== -->
+    <section id="page1" class="dossier-page page-hidden stationery-sheet rounded-b-2xl rounded-tl-2xl p-6 sm:p-9 shadow-dossier">
+      <div class="flex items-center justify-between border-b border-[#D5C9B1] pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-crimson">المرحلة الأولى</span>
+          <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-ink">اختبارات القراءة الباردة</h2>
+        </div>
+        <span id="s1StepBadge" class="px-3 py-1 rounded-md bg-paperAged border border-[#C8BA9E] text-xs font-bold text-ink">
+          الاختبار ١ من ٣
+        </span>
+      </div>
+
+      <!-- SUB-TEST 1: POLAROID OBSERVATION TEST -->
+      <div id="s1Test1">
+        <p class="text-ink text-base sm:text-lg mb-5 leading-relaxed">
+          <strong class="text-crimson font-amiri text-xl">باتريك جين:</strong> «وضعتُ أمامكِ ثلاث صور التُقطت في اللحظة نفسها من زوايا مختلفة. دون تفكير طويل... أي تفصيل تلتقطه عيناكِ أولاً؟»
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Polaroid 1 -->
+          <button type="button" onclick="selectS1Option(1, 'clock')" class="polaroid-card rounded-lg text-right cursor-pointer group">
+            <div class="h-28 rounded bg-[#EAE2D1] border border-[#D4C7AE] flex items-center justify-center mb-3">
+              <!-- Minimalist SVG: Pocket Watch Stopped -->
+              <svg class="w-14 h-14 text-ink group-hover:text-crimson transition" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="32" cy="35" r="20"/>
+                <path d="M28 11 H36 M32 11 V15" stroke-linecap="round"/>
+                <path d="M32 35 V23 M32 35 L40 39" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-amiri font-bold text-lg text-ink block mb-1">ساعة متوقفة عند 11:58</span>
+            <span class="text-xs text-inkMuted block leading-relaxed">توقيت توقف قبل اكتمال الدقيقة بدقيقتين فقط.</span>
+          </button>
+
+          <!-- Polaroid 2 -->
+          <button type="button" onclick="selectS1Option(1, 'teacup')" class="polaroid-card rounded-lg text-right cursor-pointer group">
+            <div class="h-28 rounded bg-[#EAE2D1] border border-[#D4C7AE] flex items-center justify-center mb-3">
+              <!-- Minimalist SVG: Half-empty Teacup -->
+              <svg class="w-14 h-14 text-ink group-hover:text-crimson transition" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 24 H44 V35 C44 43 38 49 30 49 C22 49 16 43 16 35 V24 Z"/>
+                <path d="M44 28 C50 28, 51 38, 43 40" stroke-linecap="round"/>
+                <path d="M12 52 H48" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-amiri font-bold text-lg text-ink block mb-1">كوب شاي لم يُشرب بالكامل</span>
+            <span class="text-xs text-inkMuted block leading-relaxed">صاحبه غادر المكان على عجل رغم هدوء الجلسة.</span>
+          </button>
+
+          <!-- Polaroid 3 -->
+          <button type="button" onclick="selectS1Option(1, 'key')" class="polaroid-card rounded-lg text-right cursor-pointer group">
+            <div class="h-28 rounded bg-[#EAE2D1] border border-[#D4C7AE] flex items-center justify-center mb-3">
+              <!-- Minimalist SVG: Unfolded Note & Key -->
+              <svg class="w-14 h-14 text-ink group-hover:text-crimson transition" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="14" y="14" width="26" height="34" rx="2"/>
+                <path d="M20 23 H34 M20 30 H32 M20 37 H28" stroke-linecap="round"/>
+                <circle cx="46" cy="40" r="6"/>
+                <path d="M46 34 V20 M46 24 H51 M46 28 H50" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-amiri font-bold text-lg text-ink block mb-1">رسالة مطوية بجانب مفتاح</span>
+            <span class="text-xs text-inkMuted block leading-relaxed">أثر متروك عمداً لمن يملك الفضول الكافي لقراءته.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-TEST 2: WITNESS CONTRADICTION INDEX CARDS -->
+      <div id="s1Test2" class="hidden">
+        <p class="text-ink text-base sm:text-lg mb-5 leading-relaxed">
+          <strong class="text-crimson font-amiri text-xl">شيرلوك هولمز:</strong> «ثلاث إفادات مكتوبة حول ليلة ممطرة. واحد منهم فقط يبالغ في إخفاء الحقيقة... من الذي كشفتِ تردده فوراً؟»
+        </p>
+
+        <div class="space-y-3">
+          <button type="button" onclick="selectS1Option(2, 'witnessA')"
+            class="w-full text-right p-4 rounded-xl bg-paperAged hover:bg-white border border-[#C9BC9F] hover:border-crimson transition shadow-card flex items-start justify-between gap-3 group">
+            <div>
+              <span class="text-xs font-bold text-sage block mb-1">بطاقة شاهد #01</span>
+              <p class="text-ink text-sm sm:text-base font-medium">«وصلتُ في الثامنة تماماً، خلعتُ معطفي الجاف وجلستُ أقرأ الصحيفة بهدوء.»</p>
+            </div>
+            <span class="text-crimson font-bold opacity-0 group-hover:opacity-100 transition">←</span>
+          </button>
+
+          <button type="button" onclick="selectS1Option(2, 'witnessB')"
+            class="w-full text-right p-4 rounded-xl bg-paperAged hover:bg-white border border-[#C9BC9F] hover:border-crimson transition shadow-card flex items-start justify-between gap-3 group">
+            <div>
+              <span class="text-xs font-bold text-sage block mb-1">بطاقة شاهد #02</span>
+              <p class="text-ink text-sm sm:text-base font-medium">«صدقني لم أسمع أي صوت، كنتُ أستمع للموسيقى طوال الوقت، ولم أقترب من النافذة أبداً، ولا أعرف شيئاً أصلاً!»</p>
+            </div>
+            <span class="text-crimson font-bold opacity-0 group-hover:opacity-100 transition">←</span>
+          </button>
+
+          <button type="button" onclick="selectS1Option(2, 'witnessC')"
+            class="w-full text-right p-4 rounded-xl bg-paperAged hover:bg-white border border-[#C9BC9F] hover:border-crimson transition shadow-card flex items-start justify-between gap-3 group">
+            <div>
+              <span class="text-xs font-bold text-sage block mb-1">بطاقة شاهد #03</span>
+              <p class="text-ink text-sm sm:text-base font-medium">«لستُ متأكداً من الدقيقة بالضبط، لكن أعتقد أن الإضاءة انطفأت قبل مغادرتي بقليل.»</p>
+            </div>
+            <span class="text-crimson font-bold opacity-0 group-hover:opacity-100 transition">←</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-TEST 3: MIND PALACE RELICS -->
+      <div id="s1Test3" class="hidden">
+        <p class="text-ink text-base sm:text-lg mb-5 leading-relaxed">
+          <strong class="text-crimson font-amiri text-xl">باتريك جين:</strong> «في قصر الذاكرة الخاص بكِ، أيّ غرضٍ تضعينه في الخزنة الأهم لحماية أسراركِ وأهدافكِ؟»
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button type="button" onclick="selectS1Option(3, 'compass')"
+            class="p-5 rounded-xl bg-paperAged hover:bg-white border border-[#C9BC9F] hover:border-brass transition shadow-card text-center group">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-paper border border-brass/40 flex items-center justify-center text-brass text-xl font-bold group-hover:scale-110 transition">🧭</div>
+            <h3 class="font-amiri text-xl font-bold text-ink mb-1">بوصلة نحاسية</h3>
+            <p class="text-xs text-inkMuted leading-relaxed">تُشير دائماً نحو الوجهة القادمة مهما اشتد الضباب.</p>
+          </button>
+
+          <button type="button" onclick="selectS1Option(3, 'journal')"
+            class="p-5 rounded-xl bg-paperAged hover:bg-white border border-[#C9BC9F] hover:border-brass transition shadow-card text-center group">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-paper border border-brass/40 flex items-center justify-center text-brass text-xl font-bold group-hover:scale-110 transition">📓</div>
+            <h3 class="font-amiri text-xl font-bold text-ink mb-1">مفكرة جلدية</h3>
+            <p class="text-xs text-inkMuted leading-relaxed">تحفظ المواقف الصادقة والوعود التي لا تُنسى.</p>
+          </button>
+
+          <button type="button" onclick="selectS1Option(3, 'chess')"
+            class="p-5 rounded-xl bg-paperAged hover:bg-white border border-[#C9BC9F] hover:border-brass transition shadow-card text-center group">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-paper border border-brass/40 flex items-center justify-center text-brass text-xl font-bold group-hover:scale-110 transition">♛</div>
+            <h3 class="font-amiri text-xl font-bold text-ink mb-1">قطعة ملكة شطرنج</h3>
+            <p class="text-xs text-inkMuted leading-relaxed">تتحرك بثقة وتعرف متى تحسم الجولة لصالحها.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- COLD READING PROFILE REPORT -->
+      <div id="s1ProfileReport" class="hidden">
+        <div class="bg-[#FAF7F0] border-2 border-brass/50 rounded-xl p-6 shadow-card relative">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-crimson tracking-wide">✦ تقرير التحليل النفسي — باتريك جين</span>
+            <span class="ink-stamp-sage px-2.5 py-0.5 rounded text-[11px] font-bold">دقة الاستنتاج: 99.4%</span>
+          </div>
+          <p id="s1ProfileParagraph" class="font-amiri text-xl sm:text-2xl text-ink leading-relaxed"></p>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button id="goToStage2Btn" type="button"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-ink text-paper font-bold hover:bg-crimson transition shadow-md flex items-center justify-center gap-2">
+            <span>الانتقال إلى لوحة الخيوط الحمراء</span>
+            <span>←</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 2: EVIDENCE BOARD & MENTALISM FORCES (14 / JULY / 2024)       -->
+    <!-- =================================================================== -->
+    <section id="page2" class="dossier-page page-hidden stationery-sheet rounded-b-2xl rounded-tl-2xl p-6 sm:p-9 shadow-dossier">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5C9B1] pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-crimson">المرحلة الثانية</span>
+          <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-ink">استخراج التاريخ من عقلكِ الباطن</h2>
+        </div>
+
+        <!-- Evidence Board Collected Tags -->
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span id="clueTag1" class="px-3 py-1 rounded bg-paperAged border border-[#C8BA9E] text-inkMuted">اليوم: ؟؟</span>
+          <span id="clueTag2" class="px-3 py-1 rounded bg-paperAged border border-[#C8BA9E] text-inkMuted">الشهر: ؟؟</span>
+          <span id="clueTag3" class="px-3 py-1 rounded bg-paperAged border border-[#C8BA9E] text-inkMuted">السنة: ؟؟؟؟</span>
+        </div>
+      </div>
+
+      <!-- PUZZLE 1: 4x4 MATRIX FORCE -> ALWAYS SUMS TO 14 -->
+      <div id="s2Puzzle1">
+        <p class="text-ink text-base mb-4 leading-relaxed">
+          <strong class="text-crimson font-amiri text-xl">١. مصفوفة الملاحظة:</strong> «أمامكِ 16 رقماً مرتبة بعشوائية ظاهرية. اختاري رقماً واحداً من <strong>كل صف</strong> (4 أرقام فقط إجمالاً) بحرية تامة، وسأثبت لكِ أن مجموع اختياراتكِ الحرة محكوم برقم واحد في ذاكرتكِ.»
+        </p>
+
+        <!-- 4x4 Interactive Grid -->
+        <div id="matrixGrid" class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto my-5"></div>
+
+        <div class="text-center text-xs text-inkMuted mb-3" id="matrixStatusText">
+          اختاري رقماً من الصف الأول للبدء (0 / 4)
+        </div>
+
+        <!-- Matrix Reveal Box -->
+        <div id="matrixRevealBox" class="hidden bg-[#FAF7F0] border-2 border-crimson/40 rounded-xl p-5 text-center mt-4">
+          <p class="text-sm text-inkMuted mb-1">مجموع الأرقام الأربعة التي اخترتِها بحرية تامة هو:</p>
+          <div class="font-amiri text-5xl font-bold text-crimson my-2">14</div>
+          <p class="text-xs text-ink mb-4">«لا توجد مصادفة في غرفة التحقيق... الرقم <strong>14</strong> هو أول خيط في الملف.»</p>
+          <button id="nextToPuzzle2Btn" type="button"
+            class="px-6 py-2.5 rounded-xl bg-ink text-paper font-bold text-sm hover:bg-crimson transition">
+            تثبيت الدليل الأول والانتقال للثاني ←
+          </button>
+        </div>
+      </div>
+
+      <!-- PUZZLE 2: PATEO EXCLUSION FORCE -> ALWAYS LEAVES JULY (يوليو) -->
+      <div id="s2Puzzle2" class="hidden">
+        <p id="pateoInstruction" class="text-ink text-base mb-5 leading-relaxed">
+          <strong class="text-crimson font-amiri text-xl">٢. اختبار الحدس:</strong> «خمس بطاقات لأشهر السنة على الطاولة. اعتمدي على حدسكِ واستبعدي <strong>بطاقة واحدة</strong> لا تشعرين بأي ارتباط تجاهها.»
+        </p>
+
+        <div id="monthCardsContainer" class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-5"></div>
+
+        <p id="patrickPateoComment" class="text-center font-amiri text-lg text-sage min-h-[2rem]"></p>
+
+        <div id="monthRevealBox" class="hidden bg-[#FAF7F0] border-2 border-crimson/40 rounded-xl p-5 text-center mt-4">
+          <p class="text-sm text-inkMuted mb-1">البطاقة الوحيدة التي رفض حدسكِ التخلي عنها:</p>
+          <div class="font-amiri text-4xl font-bold text-crimson my-2">يوليو</div>
+          <p class="text-xs text-ink mb-4">«14... ثم يوليو. الخيوط الحمراء تقترب من نقطة الالتقاء.»</p>
+          <button id="nextToPuzzle3Btn" type="button"
+            class="px-6 py-2.5 rounded-xl bg-ink text-paper font-bold text-sm hover:bg-crimson transition">
+            تثبيت الدليل الثاني والانتقال للأخير ←
+          </button>
+        </div>
+      </div>
+
+      <!-- PUZZLE 3: ANTIQUE BRASS COMBINATION LOCK -> 2024 -->
+      <div id="s2Puzzle3" class="hidden">
+        <p class="text-ink text-base mb-5 leading-relaxed">
+          <strong class="text-crimson font-amiri text-xl">٣. قفل الخزنة النحاسي:</strong> «أوقفي كل قرص دوّار في اللحظة التي يخبركِ فيها حدسكِ أن الرقم الصحيح قد ظهر.»
+        </p>
+
+        <div dir="ltr" class="flex justify-center gap-3 sm:gap-4 my-6">
+          <div class="flex flex-col items-center gap-2">
+            <div id="brassDial0" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-[#FAF7F0] border-2 border-brass flex items-center justify-center font-amiri text-4xl font-bold text-ink shadow-inner">4</div>
+            <button type="button" id="brassBtn0" onclick="lockBrassDial(0)" class="px-3.5 py-1.5 rounded-lg bg-ink text-paper text-xs font-bold hover:bg-crimson transition">أوقفي</button>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div id="brassDial1" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-[#FAF7F0] border-2 border-brass flex items-center justify-center font-amiri text-4xl font-bold text-ink shadow-inner">8</div>
+            <button type="button" id="brassBtn1" onclick="lockBrassDial(1)" class="px-3.5 py-1.5 rounded-lg bg-ink text-paper text-xs font-bold hover:bg-crimson transition">أوقفي</button>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div id="brassDial2" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-[#FAF7F0] border-2 border-brass flex items-center justify-center font-amiri text-4xl font-bold text-ink shadow-inner">1</div>
+            <button type="button" id="brassBtn2" onclick="lockBrassDial(2)" class="px-3.5 py-1.5 rounded-lg bg-ink text-paper text-xs font-bold hover:bg-crimson transition">أوقفي</button>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div id="brassDial3" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-[#FAF7F0] border-2 border-brass flex items-center justify-center font-amiri text-4xl font-bold text-ink shadow-inner">9</div>
+            <button type="button" id="brassBtn3" onclick="lockBrassDial(3)" class="px-3.5 py-1.5 rounded-lg bg-ink text-paper text-xs font-bold hover:bg-crimson transition">أوقفي</button>
+          </div>
+        </div>
+
+        <div id="yearRevealBox" class="hidden bg-[#FAF7F0] border-2 border-crimson/50 rounded-xl p-6 text-center mt-4">
+          <p class="text-sm text-inkMuted mb-2">اكتملت خيوط القضية الثلاثة...</p>
+          <div class="inline-flex items-center gap-3 px-6 py-2 rounded-lg bg-paperAged border border-crimson/40 font-amiri text-3xl font-bold text-crimson my-2">
+            <span>14</span>
+            <span>•</span>
+            <span>يوليو</span>
+            <span>•</span>
+            <span>2024</span>
+          </div>
+          <div class="mt-5">
+            <button id="goToStage3Btn" type="button"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-crimson text-paper font-bold text-base hover:bg-crimsonDark transition shadow-md">
+              افتحي المظروف المختوم بالشمع ✦
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 3: RED YARN REVEAL + WAX-SEALED BIRTHDAY ENVELOPE             -->
+    <!-- =================================================================== -->
+    <section id="page3" class="dossier-page page-hidden stationery-sheet rounded-b-2xl rounded-tl-2xl p-6 sm:p-10 shadow-dossier">
+      <!-- Top Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5C9B1] pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-sage tracking-wider block">أُغلق التحقيق • الحقيقة واضحة</span>
+          <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-ink">نقطة البداية: 14 يوليو 2024</h2>
+        </div>
+        <div class="ink-stamp px-3 py-1 rounded text-xs font-extrabold">
+          14 JUL 2024 • موثّق
+        </div>
+      </div>
+
+      <!-- Red Detective String Connecting Clues -->
+      <div class="bg-paperAged border border-[#D2C5AC] rounded-xl p-5 mb-6 relative overflow-hidden">
+        <!-- SVG Red Yarn Line -->
+        <svg class="w-full h-8 mb-1" viewBox="0 0 400 32" fill="none">
+          <path d="M40 16 Q120 4, 200 16 T360 16" stroke="#8E1B20" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <circle cx="40" cy="16" r="5" fill="#8E1B20"/>
+          <circle cx="200" cy="16" r="5" fill="#8E1B20"/>
+          <circle cx="360" cy="16" r="5" fill="#8E1B20"/>
+        </svg>
+
+        <div class="grid grid-cols-3 gap-2 text-center mb-4">
+          <div class="bg-paper rounded-lg py-2 px-1 border border-[#CFC3AA]">
+            <span class="text-[11px] text-inkMuted block">الدليل الأول</span>
+            <strong class="font-amiri text-xl text-crimson">14</strong>
+          </div>
+          <div class="bg-paper rounded-lg py-2 px-1 border border-[#CFC3AA]">
+            <span class="text-[11px] text-inkMuted block">الدليل الثاني</span>
+            <strong class="font-amiri text-xl text-crimson">يوليو</strong>
+          </div>
+          <div class="bg-paper rounded-lg py-2 px-1 border border-[#CFC3AA]">
+            <span class="text-[11px] text-inkMuted block">الدليل الثالث</span>
+            <strong class="font-amiri text-xl text-crimson">2024</strong>
+          </div>
+        </div>
+
+        <!-- Live Real-Time Counter Since July 14, 2024 -->
+        <div class="bg-[#FAF7F0] border border-brass/40 rounded-lg p-3.5 text-center">
+          <span class="text-xs text-inkMuted block mb-1">المدة المنقضية منذ بداية معرفتنا في 14 يوليو 2024 حتى هذه اللحظة:</span>
+          <div id="liveElapsedCounter" class="font-amiri text-xl sm:text-2xl font-bold text-ink">
+            جاري الحساب...
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WAX-SEALED ENVELOPE -->
+      <div id="sealedEnvelopeWrapper" class="my-6">
+        <div id="closedEnvelopeBox" class="bg-[#E9DFC9] border-2 border-[#C6B799] rounded-2xl p-8 text-center shadow-card relative overflow-hidden">
+          <!-- Diagonal Envelope Flap Lines -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 400 220" preserveAspectRatio="none">
+            <path d="M0 0 L200 120 L400 0" fill="none" stroke="#9E8F72" stroke-width="2"/>
+            <path d="M0 220 L150 110 M400 220 L250 110" fill="none" stroke="#9E8F72" stroke-width="1.5"/>
+          </svg>
+
+          <p class="font-amiri text-xl sm:text-2xl text-ink font-bold mb-2 relative z-10">
+            مظروف شخصي بمناسبة يوم ميلادكِ
+          </p>
+          <p class="text-xs text-inkMuted mb-6 relative z-10">
+            رسالة مكتوبة لكِ وحدكِ... اكسري الختم الشمعي لقراءتها
+          </p>
+
+          <button id="crackLetterSealBtn" type="button"
+            class="wax-seal w-24 h-24 rounded-full mx-auto flex flex-col items-center justify-center text-paper border-2 border-[#B9383E] relative z-10 cursor-pointer">
+            <span class="font-amiri text-xl font-bold">اكسري</span>
+            <span class="text-[11px]">الختم</span>
+          </button>
+        </div>
+
+        <!-- UNFOLDED BIRTHDAY LETTER SHEET -->
+        <div id="openedLetterSheet" class="hidden ruled-letter border-2 border-[#C8B99B] rounded-2xl p-6 sm:p-10 shadow-dossier relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sage/25 pb-3 mb-5">
+            <span class="text-xs font-bold text-crimson">🎂 تهنئة يوم ميلاد خاصة</span>
+            <span class="text-xs text-inkMuted font-amiri">موثّق منذ ١٤ يوليو ٢٠٢٤</span>
+          </div>
+
+          <!-- VINTAGE VINYL & BRASS MUSIC PLAYER CARD -->
+          <div id="vintageVinylCard" class="mb-6 bg-[#EDE5D5] border border-[#C6B799] rounded-xl p-4 sm:p-5 shadow-card">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <!-- Animated Vinyl Disc + Brass Tonearm SVG -->
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                <div id="vinylRecordDisc" class="vinyl-paused w-24 h-24 rounded-full bg-[#191816] border-2 border-[#36322D] shadow-md flex items-center justify-center relative">
+                  <!-- Vinyl Grooves -->
+                  <div class="w-20 h-20 rounded-full border border-white/10 flex items-center justify-center">
+                    <div class="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center">
+                      <!-- Antique Brass Center Label -->
+                      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brassLight to-brass border border-ink flex items-center justify-center">
+                        <div class="w-2 h-2 rounded-full bg-paper"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Brass Tonearm Overlay -->
+                <svg id="brassTonearmSvg" class="tonearm-pivot tonearm-resting absolute -top-1 -right-1 w-14 h-14 pointer-events-none" viewBox="0 0 60 60" fill="none">
+                  <circle cx="48" cy="12" r="5" fill="#A67C37" stroke="#1D1B18" stroke-width="1.5"/>
+                  <path d="M48 12 L24 36 L19 39" stroke="#C89F54" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="14" y="37" width="7" height="4" rx="1" transform="rotate(-35 14 37)" fill="#8E1B20"/>
+                </svg>
+              </div>
+
+              <!-- Track Info & Controls -->
+              <div class="flex-grow text-center sm:text-right">
+                <span class="text-[11px] font-bold text-sage tracking-wide block">✦ أسطوانة اللحظة — إهداء موسيقي مدمج</span>
+                <h4 class="font-amiri text-xl sm:text-2xl font-bold text-ink leading-snug" id="vinylTrackTitle">
+                  Die With A Smile
+                </h4>
+                <p class="text-xs text-inkMuted mb-3" id="vinylTrackArtist">Lady Gaga & Bruno Mars</p>
+
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <button id="vinylPlayPauseBtn" type="button" onclick="toggleSongPlayback()"
+                    class="px-4 py-1.5 rounded-lg bg-crimson text-paper hover:bg-crimsonDark text-xs font-bold transition shadow-xs flex items-center gap-1.5">
+                    <span id="vinylBtnIcon">⏸</span>
+                    <span id="vinylBtnText">إيقاف مؤقت</span>
+                  </button>
+
+                  <button id="switchToPianoBtn" type="button" onclick="switchSongMode('piano')"
+                    class="px-3 py-1.5 rounded-lg bg-ink text-paper text-xs font-semibold transition">
+                    🎹 لحن البيانو
+                  </button>
+
+                  <button id="switchToYoutubeBtn" type="button" onclick="switchSongMode('youtube')"
+                    class="px-3 py-1.5 rounded-lg bg-paper border border-[#B8A88A] hover:border-brass text-ink text-xs font-semibold transition">
+                    🎬 فيديو يوتيوب
+                  </button>
+
+                  <a id="youtubeFallbackLink" href="https://www.youtube.com/watch?v=kPa7bsKwL-c" target="_blank" rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-paper border border-[#B8A88A] hover:border-brass text-ink text-xs font-semibold transition">
+                    يوتيوب ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible / Active YouTube Frame (Shown when switching to YouTube mode) -->
+            <div id="youtubeEmbedContainer" class="mt-4 pt-3 border-t border-[#D2C5AC] hidden">
+              <div class="relative w-full overflow-hidden rounded-lg border border-[#C6B799] bg-ink aspect-video max-h-48 mx-auto">
+                <iframe id="youtubePlayerIframe" class="w-full h-full"
+                  src=""
+                  title="Lady Gaga, Bruno Mars - Die With A Smile"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+              </div>
+              <p id="localFileEmbedHint" class="hidden text-[11px] text-inkMuted text-center mt-2">
+                ملاحظة: إذا فتحتِ الملف من ذاكرة الهاتف مباشرة ولم يعمل الفيديو، اختاري «🎹 لحن البيانو» أو اضغطي «يوتيوب ↗».
+              </p>
+            </div>
+          </div>
+
+          <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-crimson mb-5">
+            كل عام وأنتِ بخير <span id="letterRecipientNameSpan"></span>
+          </h3>
+
+          <p id="finalLetterBody" class="font-amiri text-xl sm:text-2xl text-ink leading-[2.1] whitespace-pre-line"></p>
+
+          <div id="senderSignatureBox" class="mt-8 pt-4 border-t border-sage/20 flex flex-wrap items-center justify-between gap-3">
+            <div class="font-amiri text-lg text-sage font-bold" id="senderSignOffText">
+              — مع أطيب الأمنيات دائماً
+            </div>
+
+            <button id="restartAllBtn" type="button"
+              class="px-4 py-2 rounded-lg bg-paper border border-[#C4B79C] text-xs font-bold text-ink hover:border-crimson hover:text-crimson transition">
+              إعادة قراءة الملف ↻
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Editorial Footer -->
+  <footer class="w-full text-center py-4 px-4 text-xs text-inkMuted">
+    ملف استنتاج تفاعلي خاص • مستوحى من عالم The Mentalist و Sherlock Holmes
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SENDER CUSTOMIZATION & STANDALONE FILE EXPORT MODAL                   -->
+  <!-- ===================================================================== -->
+  <div id="senderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/65 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="stationery-sheet rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl border-2 border-brass my-auto">
+      <div class="flex items-center justify-between border-b border-[#D5C9B1] pb-3 mb-4">
+        <h3 class="font-amiri text-2xl font-bold text-ink">تخصيص الهدية وتحميلها</h3>
+        <button id="closeSenderModalBtn" type="button" class="text-inkMuted hover:text-crimson text-xl px-2 font-bold">✕</button>
+      </div>
+
+      <p class="text-xs text-inkMuted mb-4 leading-relaxed">
+        رسالتكِ وأغنية <strong>Die With A Smile</strong> جاهزتان داخل المظروف. يمكنكِ رفع ملف MP3 لدمجه داخل الملف للعمل بدون إنترنت، أو الاعتماد على رابط يوتيوب.
+      </p>
+
+      <div class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="fieldRecipientName" class="block text-xs font-bold text-ink mb-1">اسمها (اختياري)</label>
+            <input id="fieldRecipientName" type="text" placeholder="مثال: سارة، نورة..."
+              class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8BA9E] text-ink text-sm focus:outline-none focus:border-crimson" />
+          </div>
+
+          <div>
+            <label for="fieldSenderName" class="block text-xs font-bold text-ink mb-1">توقيعك في النهاية (اختياري)</label>
+            <input id="fieldSenderName" type="text" placeholder="مثال: صديقك..."
+              class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8BA9E] text-ink text-sm focus:outline-none focus:border-crimson" />
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldBirthdayMessage" class="block text-xs font-bold text-ink mb-1">نص الرسالة داخل المظروف</label>
+          <textarea id="fieldBirthdayMessage" rows="4"
+            class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8BA9E] text-ink text-sm focus:outline-none focus:border-crimson leading-relaxed"></textarea>
+        </div>
+
+        <!-- Song Source Customization (YouTube Link + Optional Offline MP3 Embed) -->
+        <div class="bg-paperAged border border-[#D2C5AC] rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sage">🎵 إعدادات الأغنية (Die With A Smile)</span>
+            <span id="mp3EmbeddedBadge" class="hidden text-[11px] font-bold text-crimson">✓ ملف MP3 مدمج</span>
+          </div>
+
+          <div>
+            <label for="fieldYoutubeUrl" class="block text-[11px] font-semibold text-inkMuted mb-1">رابط يوتيوب للأغنية</label>
+            <input id="fieldYoutubeUrl" type="url" dir="ltr"
+              class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#C8BA9E] text-ink text-xs focus:outline-none focus:border-crimson" />
+          </div>
+
+          <div>
+            <label for="fieldMp3Upload" class="block text-11px font-semibold text-inkMuted mb-1">
+              أو ارفع ملف MP3 من جهازك (يُدمج داخل الملف ويعمل تلقائياً 100% بدون إنترنت):
+            </label>
+            <div class="flex items-center gap-2">
+              <input id="fieldMp3Upload" type="file" accept="audio/mp3,audio/mpeg,audio/*"
+                class="w-full text-xs text-ink file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-ink file:text-paper hover:file:bg-crimson cursor-pointer" />
+              <button id="clearMp3Btn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-white border border-[#C8BA9E] text-xs text-crimson font-bold">حذف</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="modalNotice" class="hidden text-xs font-bold text-sage bg-[#E3ECEB] border border-sage/30 rounded-lg px-3 py-2 text-center"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button id="saveAndCopyUrlBtn" type="button"
+            class="px-4 py-3 rounded-xl bg-paperAged border border-[#B8A88A] text-ink font-bold text-xs sm:text-sm hover:border-crimson transition">
+            🔗 حفظ ونسخ الرابط
+          </button>
+
+          <button id="exportHtmlFileBtn" type="button"
+            class="px-4 py-3 rounded-xl bg-crimson text-paper font-bold text-xs sm:text-sm hover:bg-crimsonDark transition shadow-md">
+            📥 تحميل ملف الهدية (.html)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT ENGINE                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+     * 1. BAKED GIFT DATA (With Sender's Heartfelt Message & Song Config)
+     * ------------------------------------------------------------------- */
+    const GIFT_DATA = {
+      recipientName: "",
+      senderSignOff: "",
+      birthdayMessage: "انتي شخص الي كنتي بجانب مهما حصل ساعدتني في لحظات كثير في حياتي عرفتك منذو سنتين ونص وشكرا لك على تواجدك ودعمك لي ابغا اقلك انتي شخص طموحه وذكيه لاتنسي ذا الشي ابدا انتي مهمه ولا تسمحي لااحد لاحد من يقلل من ذا الشي",
+      youtubeUrl: "https://www.youtube.com/watch?v=kPa7bsKwL-c",
+      songTitle: "Die With A Smile",
+      songArtist: "Lady Gaga & Bruno Mars",
+      playbackMode: "piano",
+      embeddedAudioDataUrl: ""
+    };
+
+    let activeData = { ...GIFT_DATA };
+
+    function extractYoutubeVideoId(url) {
+      if (!url) return 'kPa7bsKwL-c';
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : 'kPa7bsKwL-c';
+    }
+
+    function renderGiftStrings() {
+      const coverNameEl = document.getElementById('coverRecipientName');
+      if (coverNameEl) {
+        coverNameEl.textContent = activeData.recipientName || 'صاحبة الذهن الحاد';
+      }
+
+      const letterNameEl = document.getElementById('letterRecipientNameSpan');
+      if (letterNameEl) {
+        letterNameEl.textContent = activeData.recipientName ? `يا ${activeData.recipientName}` : '';
+      }
+
+      const letterBodyEl = document.getElementById('finalLetterBody');
+      if (letterBodyEl) {
+        letterBodyEl.textContent = activeData.birthdayMessage;
+      }
+
+      const signOffEl = document.getElementById('senderSignOffText');
+      if (signOffEl) {
+        signOffEl.textContent = activeData.senderSignOff
+          ? `— ${activeData.senderSignOff}`
+          : '— مع أطيب الأمنيات دائماً';
+      }
+
+      const ytLinkEl = document.getElementById('youtubeFallbackLink');
+      if (ytLinkEl) {
+        ytLinkEl.href = activeData.youtubeUrl || GIFT_DATA.youtubeUrl;
+      }
+
+      const titleEl = document.getElementById('vinylTrackTitle');
+      if (titleEl && activeData.songTitle) titleEl.textContent = activeData.songTitle;
+
+      const artistEl = document.getElementById('vinylTrackArtist');
+      if (artistEl && activeData.songArtist) artistEl.textContent = activeData.songArtist;
+    }
+
+    function syncGiftDataFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('to')) activeData.recipientName = params.get('to');
+        if (params.get('from')) activeData.senderSignOff = params.get('from');
+        if (params.get('msg')) activeData.birthdayMessage = params.get('msg');
+        if (params.get('yt')) activeData.youtubeUrl = params.get('yt');
+      } catch (e) {}
+      renderGiftStrings();
+    }
+
+    /* ---------------------------------------------------------------------
+     * 1B. VINTAGE VINYL PLAYER & SONG PLAYBACK ENGINE (PIANO + MP3 + YT)
+     * ------------------------------------------------------------------- */
+    let offlineAudioEl = null;
+    let isSongPlaying = false;
+    let pianoLoopTimer = null;
+    let pianoScheduledTimers = [];
+
+    // Frequencies (Hz) for "Die With A Smile" (A Major / F# Minor)
+    const NOTE_FREQ = {
+      'F#2': 92.50, 'A2': 110.00, 'B2': 123.47, 'C#3': 138.59, 'D3': 146.83, 'E3': 164.81,
+      'F#3': 185.00, 'G#3': 207.65, 'A3': 220.00, 'B3': 246.94, 'C#4': 277.18, 'D4': 293.66,
+      'E4': 329.63, 'F#4': 369.99, 'G#4': 415.30, 'A4': 440.00, 'B4': 493.88, 'C#5': 554.37,
+      'D5': 587.33, 'E5': 659.25
+    };
+
+    // Chorus arrangement: "If the world was ending, I'd wanna be next to you..."
+    const DIE_WITH_A_SMILE_SCORE = [
+      // Bar 1: Dmaj7 ("If the world was ending, I'd wanna be next to you")
+      { t: 0.0, notes: ['D3', 'A3', 'C#4'], dur: 2.8, vol: 0.05 },
+      { t: 0.0, notes: ['C#5'], dur: 0.45, vol: 0.13 },
+      { t: 0.4, notes: ['B4'], dur: 0.45, vol: 0.12 },
+      { t: 0.8, notes: ['A4'], dur: 0.75, vol: 0.14 },
+      { t: 1.5, notes: ['F#4'], dur: 0.45, vol: 0.12 },
+      { t: 1.9, notes: ['E4'], dur: 0.45, vol: 0.12 },
+      { t: 2.3, notes: ['F#4'], dur: 0.65, vol: 0.13 },
+      { t: 2.9, notes: ['A4'], dur: 0.85, vol: 0.14 },
+
+      // Bar 2: C#m7 ("If the party was over and our time on Earth was through")
+      { t: 3.8, notes: ['C#3', 'G#3', 'B3'], dur: 2.8, vol: 0.05 },
+      { t: 3.8, notes: ['C#5'], dur: 0.45, vol: 0.13 },
+      { t: 4.2, notes: ['B4'], dur: 0.45, vol: 0.12 },
+      { t: 4.6, notes: ['A4'], dur: 0.75, vol: 0.14 },
+      { t: 5.3, notes: ['F#4'], dur: 0.45, vol: 0.12 },
+      { t: 5.7, notes: ['E4'], dur: 0.45, vol: 0.12 },
+      { t: 6.1, notes: ['F#4'], dur: 0.65, vol: 0.13 },
+      { t: 6.7, notes: ['B4'], dur: 0.85, vol: 0.14 },
+
+      // Bar 3: F#m7 ("I'd wanna hold you just for a while...")
+      { t: 7.6, notes: ['F#2', 'C#3', 'E3', 'A3'], dur: 2.8, vol: 0.05 },
+      { t: 7.6, notes: ['A4'], dur: 0.45, vol: 0.13 },
+      { t: 8.0, notes: ['B4'], dur: 0.45, vol: 0.13 },
+      { t: 8.4, notes: ['C#5'], dur: 0.75, vol: 0.15 },
+      { t: 9.1, notes: ['E5'], dur: 0.55, vol: 0.15 },
+      { t: 9.6, notes: ['C#5'], dur: 0.45, vol: 0.13 },
+      { t: 10.0, notes: ['B4'], dur: 0.65, vol: 0.13 },
+      { t: 10.6, notes: ['A4'], dur: 0.85, vol: 0.14 },
+
+      // Bar 4: Bm7 -> E7 ("...and die with a smile")
+      { t: 11.5, notes: ['B2', 'F#3', 'A3', 'D4'], dur: 1.8, vol: 0.05 },
+      { t: 11.5, notes: ['F#4'], dur: 0.45, vol: 0.12 },
+      { t: 11.9, notes: ['A4'], dur: 0.45, vol: 0.13 },
+      { t: 12.3, notes: ['B4'], dur: 0.75, vol: 0.14 },
+      { t: 13.0, notes: ['E2', 'B2', 'D3', 'G#3'], dur: 2.1, vol: 0.05 },
+      { t: 13.0, notes: ['C#5'], dur: 0.45, vol: 0.14 },
+      { t: 13.4, notes: ['B4'], dur: 0.45, vol: 0.13 },
+      { t: 13.8, notes: ['A4'], dur: 1.5, vol: 0.15 },
+
+      // Bar 5: Dmaj7 -> A ("If the world was ending, I'd wanna be next to you")
+      { t: 15.5, notes: ['D3', 'F#3', 'A3', 'C#4'], dur: 2.2, vol: 0.05 },
+      { t: 15.5, notes: ['C#5'], dur: 0.42, vol: 0.13 },
+      { t: 15.9, notes: ['B4'], dur: 0.42, vol: 0.12 },
+      { t: 16.3, notes: ['A4'], dur: 0.7, vol: 0.14 },
+      { t: 17.0, notes: ['F#4'], dur: 0.42, vol: 0.12 },
+      { t: 17.4, notes: ['E4'], dur: 0.42, vol: 0.12 },
+      { t: 17.8, notes: ['F#4'], dur: 0.65, vol: 0.13 },
+      { t: 18.4, notes: ['A2', 'E3', 'A3', 'C#4'], dur: 2.6, vol: 0.055 },
+      { t: 18.4, notes: ['A4'], dur: 2.2, vol: 0.15 }
+    ];
+
+    function playWarmPianoNote(freq, duration, volume) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 1.0015, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1550, now);
+        filter.frequency.exponentialRampToValueAtTime(480, now + duration);
+
+        const osc2Gain = ctx.createGain();
+        osc2Gain.gain.value = 0.25;
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.35);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.4);
+        osc2.stop(now + duration + 0.4);
+      } catch (e) {}
+    }
+
+    function stopBuiltInSongLoop() {
+      if (pianoLoopTimer) {
+        clearInterval(pianoLoopTimer);
+        pianoLoopTimer = null;
+      }
+      pianoScheduledTimers.forEach(id => clearTimeout(id));
+      pianoScheduledTimers = [];
+    }
+
+    function startBuiltInSongLoop() {
+      stopBuiltInSongLoop();
+      const schedulePhrase = () => {
+        DIE_WITH_A_SMILE_SCORE.forEach(ev => {
+          const timerId = setTimeout(() => {
+            if (!isSongPlaying) return;
+            ev.notes.forEach(n => {
+              if (NOTE_FREQ[n]) playWarmPianoNote(NOTE_FREQ[n], ev.dur, ev.vol);
+            });
+          }, ev.t * 1000);
+          pianoScheduledTimers.push(timerId);
+        });
+      };
+      schedulePhrase();
+      pianoLoopTimer = setInterval(schedulePhrase, 21400);
+    }
+
+    function updateModeButtonsUI(mode) {
+      const pianoBtn = document.getElementById('switchToPianoBtn');
+      const ytBtn = document.getElementById('switchToYoutubeBtn');
+      if (!pianoBtn || !ytBtn) return;
+
+      if (mode === 'piano') {
+        pianoBtn.className = 'px-3 py-1.5 rounded-lg bg-ink text-paper text-xs font-semibold transition';
+        ytBtn.className = 'px-3 py-1.5 rounded-lg bg-paper border border-[#B8A88A] hover:border-brass text-ink text-xs font-semibold transition';
+      } else {
+        ytBtn.className = 'px-3 py-1.5 rounded-lg bg-ink text-paper text-xs font-semibold transition';
+        pianoBtn.className = 'px-3 py-1.5 rounded-lg bg-paper border border-[#B8A88A] hover:border-brass text-ink text-xs font-semibold transition';
+      }
+    }
+
+    function updateVinylVisualState(playing) {
+      isSongPlaying = playing;
+      const disc = document.getElementById('vinylRecordDisc');
+      const arm = document.getElementById('brassTonearmSvg');
+      const btnIcon = document.getElementById('vinylBtnIcon');
+      const btnText = document.getElementById('vinylBtnText');
+      const miniDisc = document.getElementById('miniVinylDisc');
+      const miniAction = document.getElementById('miniVinylAction');
+
+      if (playing) {
+        disc.classList.remove('vinyl-paused');
+        disc.classList.add('vinyl-spinning');
+        arm.classList.remove('tonearm-resting');
+        arm.classList.add('tonearm-playing');
+        btnIcon.textContent = '⏸';
+        btnText.textContent = 'إيقاف مؤقت';
+        miniDisc.classList.add('animate-spin');
+        miniAction.textContent = '⏸';
+      } else {
+        disc.classList.remove('vinyl-spinning');
+        disc.classList.add('vinyl-paused');
+        arm.classList.remove('tonearm-playing');
+        arm.classList.add('tonearm-resting');
+        btnIcon.textContent = '▶';
+        btnText.textContent = 'تشغيل الأغنية';
+        miniDisc.classList.remove('animate-spin');
+        miniAction.textContent = '▶';
+      }
+    }
+
+    window.switchSongMode = function(mode) {
+      activeData.playbackMode = mode;
+      updateModeButtonsUI(mode);
+
+      const ytContainer = document.getElementById('youtubeEmbedContainer');
+      const ytIframe = document.getElementById('youtubePlayerIframe');
+      const localHint = document.getElementById('localFileEmbedHint');
+
+      if (mode === 'piano') {
+        ytContainer.classList.add('hidden');
+        ytIframe.src = '';
+        updateVinylVisualState(true);
+        startBuiltInSongLoop();
+      } else if (mode === 'youtube') {
+        stopBuiltInSongLoop();
+        if (offlineAudioEl) offlineAudioEl.pause();
+        const vidId = extractYoutubeVideoId(activeData.youtubeUrl);
+        ytContainer.classList.remove('hidden');
+        if (window.location.protocol === 'file:') {
+          localHint.classList.remove('hidden');
+        }
+        ytIframe.src = `https://www.youtube.com/embed/${vidId}?autoplay=1&enablejsapi=1&rel=0`;
+        updateVinylVisualState(true);
+      }
+    };
+
+    function startBirthdaySongOnSealBreak() {
+      const miniBadge = document.getElementById('miniVinylBadge');
+      miniBadge.classList.remove('hidden');
+      miniBadge.classList.add('flex');
+
+      // Priority 1: Embedded Offline MP3 Audio if uploaded by sender
+      if (activeData.embeddedAudioDataUrl) {
+        stopBuiltInSongLoop();
+        document.getElementById('youtubeEmbedContainer').classList.add('hidden');
+        if (!offlineAudioEl) {
+          offlineAudioEl = new Audio(activeData.embeddedAudioDataUrl);
+          offlineAudioEl.loop = true;
+        } else {
+          offlineAudioEl.src = activeData.embeddedAudioDataUrl;
+        }
+        offlineAudioEl.play()
+          .then(() => updateVinylVisualState(true))
+          .catch(() => updateVinylVisualState(false));
+        return;
+      }
+
+      // Priority 2: Built-in Warm Piano Rendition of "Die With A Smile" (100% offline & autoplay guaranteed)
+      if (activeData.playbackMode === 'youtube') {
+        switchSongMode('youtube');
+      } else {
+        switchSongMode('piano');
+      }
+    }
+
+    window.toggleSongPlayback = function() {
+      // If using embedded MP3 audio
+      if (activeData.embeddedAudioDataUrl && offlineAudioEl) {
+        if (offlineAudioEl.paused) {
+          offlineAudioEl.play().then(() => updateVinylVisualState(true));
+        } else {
+          offlineAudioEl.pause();
+          updateVinylVisualState(false);
+        }
+        return;
+      }
+
+      // If using Built-in Piano Rendition
+      if (activeData.playbackMode !== 'youtube') {
+        if (isSongPlaying) {
+          updateVinylVisualState(false);
+          stopBuiltInSongLoop();
+        } else {
+          updateVinylVisualState(true);
+          startBuiltInSongLoop();
+        }
+        return;
+      }
+
+      // If using YouTube iframe API postMessage
+      const ytIframe = document.getElementById('youtubePlayerIframe');
+      if (ytIframe && ytIframe.contentWindow) {
+        const command = isSongPlaying ? 'pauseVideo' : 'playVideo';
+        ytIframe.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: command, args: [] }),
+          '*'
+        );
+        updateVinylVisualState(!isSongPlaying);
+      }
+    };
+
+    /* ---------------------------------------------------------------------
+     * 2. TACTILE WEB AUDIO SOUND EFFECTS (PAPER, WAX, BRASS, TEACUP)
+     * ------------------------------------------------------------------- */
+    let soundEnabled = false;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'teacup') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1480, now);
+          osc.frequency.exponentialRampToValueAtTime(2250, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'brass') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(620, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.09);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        } else if (type === 'wax') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.18);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else {
+          // Subtle paper rustle noise
+          const bufferSize = Math.floor(ctx.sampleRate * 0.09);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1800;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundStatusIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundStatusText').textContent = soundEnabled ? 'صوت الورق: مفعّل' : 'صوت الورق: مغلق';
+      if (soundEnabled) playSound('teacup');
+    });
+
+    /* ---------------------------------------------------------------------
+     * 3. INTERACTIVE PORCELAIN TEACUP EASTER-EGG QUOTES
+     * ------------------------------------------------------------------- */
+    const detectiveQuotes = [
+      "باتريك جين: «لا يوجد شيء اسمه قراءة الأفكار... هناك فقط انتباهٌ صادق للتفاصيل التي يتجاهلها الآخرون.»",
+      "شيرلوك هولمز: «أنتِ ترين، لكنكِ لا تلاحظين فحسب؛ الفارق بينهما هو سرّ الاستنتاج كله.»",
+      "باتريك جين: «أفضل وقت لكشف الحقيقة هو بعد رشفة شاي دافئة وابتسامة هادئة.»",
+      "شيرلوك هولمز: «عندما تستبعدين المستحيل، فإن ما يتبقى — مهما بدا غير متوقع — لا بد أن يكون الحقيقة.»"
+    ];
+    let quoteIdx = 0;
+    let quoteHideTimer = null;
+
+    document.getElementById('teacupPropBtn').addEventListener('click', () => {
+      playSound('teacup');
+      const toast = document.getElementById('teacupQuoteToast');
+      const textEl = document.getElementById('teacupQuoteText');
+      textEl.textContent = detectiveQuotes[quoteIdx % detectiveQuotes.length];
+      quoteIdx++;
+      toast.classList.remove('hidden');
+      if (quoteHideTimer) clearTimeout(quoteHideTimer);
+      quoteHideTimer = setTimeout(() => toast.classList.add('hidden'), 4800);
+    });
+
+    /* ---------------------------------------------------------------------
+     * 4. TYPEWRITER EFFECT & DOSSIER PAGE NAVIGATION
+     * ------------------------------------------------------------------- */
+    function runTypewriter(el, text, speed = 22) {
+      if (!el) return;
+      if (el._typeTimer) clearInterval(el._typeTimer);
+      el.textContent = '';
+      el.classList.add('type-cursor');
+      let i = 0;
+      el._typeTimer = setInterval(() => {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(el._typeTimer);
+          el._typeTimer = null;
+          el.classList.remove('type-cursor');
+        }
+      }, speed);
+    }
+
+    function openDossierPage(pageIdx) {
+      for (let i = 0; i <= 3; i++) {
+        const pageEl = document.getElementById(`page${i}`);
+        if (!pageEl) continue;
+        if (i === pageIdx) {
+          pageEl.classList.remove('page-hidden');
+          pageEl.classList.add('page-active');
+        } else {
+          pageEl.classList.remove('page-active');
+          pageEl.classList.add('page-hidden');
+        }
+      }
+
+      const tabsNav = document.getElementById('dossierTabs');
+      if (pageIdx === 0) {
+        tabsNav.classList.add('hidden');
+        tabsNav.classList.remove('grid');
+      } else {
+        tabsNav.classList.remove('hidden');
+        tabsNav.classList.add('grid');
+        for (let t = 1; t <= 3; t++) {
+          const tabEl = document.getElementById(`tab${t}`);
+          if (!tabEl) continue;
+          if (t === pageIdx) {
+            tabEl.className = 'py-2 px-3 rounded-t-xl text-center text-xs sm:text-sm font-bold border border-b-0 transition bg-paper text-crimson border-[#CFC3AA]';
+          } else {
+            tabEl.className = 'py-2 px-3 rounded-t-xl text-center text-xs sm:text-sm font-semibold border border-b-0 transition bg-deskDark/70 text-inkMuted border-[#C4B79C]';
+          }
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------------------------------------------------------------------
+     * 5. STAGE 1: COLD READING OPTIONS & PROFILE GENERATOR
+     * ------------------------------------------------------------------- */
+    const s1Choices = {};
+
+    window.selectS1Option = function(step, choice) {
+      s1Choices[step] = choice;
+      playSound('paper');
+
+      if (step === 1) {
+        document.getElementById('s1Test1').classList.add('hidden');
+        document.getElementById('s1Test2').classList.remove('hidden');
+        document.getElementById('s1StepBadge').textContent = 'الاختبار ٢ من ٣';
+      } else if (step === 2) {
+        document.getElementById('s1Test2').classList.add('hidden');
+        document.getElementById('s1Test3').classList.remove('hidden');
+        document.getElementById('s1StepBadge').textContent = 'الاختبار ٣ من ٣';
+      } else if (step === 3) {
+        document.getElementById('s1Test3').classList.add('hidden');
+        document.getElementById('s1StepBadge').textContent = 'التقرير النفسي';
+        generateFeminineColdReading();
+      }
+    };
+
+    function generateFeminineColdReading() {
+      playSound('teacup');
+      const reportBox = document.getElementById('s1ProfileReport');
+      reportBox.classList.remove('hidden');
+
+      const obsSentence = s1Choices[1] === 'clock'
+        ? "تملكين عيناً لا تكتفي برؤية المشهد السطحي، بل تبحث دائماً عن اللحظة الفاصلة والتوقيت الدقيق وراء كل حدث."
+        : s1Choices[1] === 'teacup'
+        ? "تقرئين ما بين السطور بذكاء هادئ؛ تلاحظين التفاصيل الإنسانية التي يمرّ عليها الآخرون دون انتباه."
+        : "فضولكِ الذهني يقودكِ دائماً إلى جوهر الأشياء، ولا ترضيكِ الإجابات العابرة دون فهم الصورة كاملة.";
+
+      const witSentence = s1Choices[2] === 'witnessB'
+        ? "وعلى طريقة باتريك جين، تدركين بالفطرة أن المبالغة في التبرير تفضح الحقيقة أسرع من أي دليل مادي."
+        : "وعلى طريقة شيرلوك هولمز، تربطين الخيوط المنطقية بسرعة مذهلة تجعل من الصعب خداع حدسكِ.";
+
+      const relicSentence = s1Choices[3] === 'compass'
+        ? "أنتِ شخصية طموحة تعرف وجهتها جيداً، وتجمعين بين قوة العقل وصدق الوقوف بجانب من يستحق."
+        : s1Choices[3] === 'chess'
+        ? "تتحركين في حياتكِ بذكاء وثقة، وتملكين حضوراً استثنائياً يترك أثراً لا يُمحى."
+        : "تمنحين الذكريات الصادقة والمواقف النبيلة قيمة عظيمة، وتبقين سنداً حقيقياً في اللحظات المهمة.";
+
+      const fullReport = `«${obsSentence} ${witSentence} ${relicSentence} والآن... دعيني أريكِ كيف يخبئ عقلكِ الباطن تاريخاً محدداً في ذاكرتكِ.»`;
+      runTypewriter(document.getElementById('s1ProfileParagraph'), fullReport, 20);
+    }
+
+    /* ---------------------------------------------------------------------
+     * 6. STAGE 2: MENTALIST FORCES FOR 14 / JULY / 2024
+     * ------------------------------------------------------------------- */
+    // --- PUZZLE 1: 4x4 MAGIC SQUARE / ADDITION TABLE FORCE TO 14 ---
+    // Row values = [2, 5, 1, 6] (sum = 14) + Col values = [1, -1, 2, -2] (sum = 0)
+    // Any selection of 1 cell per row and 1 cell per column ALWAYS sums to 14!
+    const matrixValues = [
+      [3, 1, 4, 0],  // 2 + [1, -1, 2, -2]
+      [6, 4, 7, 3],  // 5 + [1, -1, 2, -2]
+      [2, 0, 3, -1], // 1 + [1, -1, 2, -2] -> shifted +1 below so all numbers are positive!
+      [7, 5, 8, 4]   // 6 + [1, -1, 2, -2]
+    ];
+    // Adjusted positive matrix: Row bases [1, 4, 2, 5] (sum=12) + Col bases [1, 0, 2, -1] -> let's use Row [1, 3, 2, 4] (sum=10) + Col [0, 1, 2, 1] (sum=4) = 14!
+    const cleanMatrix = [
+      [1, 2, 3, 2],
+      [3, 4, 5, 4],
+      [2, 3, 4, 3],
+      [4, 5, 6, 5]
+    ];
+
+    let selectedCells = []; // [{r, c, val}]
+
+    function initMatrixPuzzle() {
+      selectedCells = [];
+      document.getElementById('matrixRevealBox').classList.add('hidden');
+      document.getElementById('matrixStatusText').textContent = 'اختاري رقماً من أي صف للبدء (0 / 4)';
+      renderMatrixGrid();
+    }
+
+    function renderMatrixGrid() {
+      const grid = document.getElementById('matrixGrid');
+      grid.innerHTML = '';
+
+      const usedRows = selectedCells.map(s => s.r);
+      const usedCols = selectedCells.map(s => s.c);
+
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const val = cleanMatrix[r][c];
+          const isPicked = selectedCells.some(s => s.r === r && s.c === c);
+          const isBlocked = !isPicked && (usedRows.includes(r) || usedCols.includes(c));
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = val;
+
+          if (isPicked) {
+            btn.className = "h-14 rounded-xl bg-crimson text-paper font-amiri text-2xl font-bold shadow-md scale-105 transition";
+            btn.disabled = true;
+          } else if (isBlocked) {
+            btn.className = "h-14 rounded-xl bg-paperAged/50 border border-[#D8CCB4] text-inkMuted/35 font-amiri text-xl cursor-not-allowed transition";
+            btn.disabled = true;
+          } else {
+            btn.className = "h-14 rounded-xl bg-[#FAF7F0] hover:bg-brass hover:text-paper border border-[#C6B799] text-ink font-amiri text-2xl font-bold shadow-xs transition cursor-pointer";
+            btn.addEventListener('click', () => {
+              playSound('brass');
+              selectedCells.push({ r, c, val });
+              renderMatrixGrid();
+              const count = selectedCells.length;
+              if (count < 4) {
+                document.getElementById('matrixStatusText').textContent = `أحسنتِ! اختاري رقماً من الصفوف المتبقية (${count} / 4)`;
+              } else {
+                const numsStr = selectedCells.map(s => s.val).join(' + ');
+                document.getElementById('matrixStatusText').textContent = `اختياراتكِ: (${numsStr}) = 14`;
+                playSound('teacup');
+                document.getElementById('matrixRevealBox').classList.remove('hidden');
+                const tag1 = document.getElementById('clueTag1');
+                tag1.textContent = 'اليوم: 14';
+                tag1.className = 'px-3 py-1 rounded bg-crimson text-paper';
+              }
+            });
+          }
+          grid.appendChild(btn);
+        }
+      }
+    }
+
+    document.getElementById('nextToPuzzle2Btn').addEventListener('click', () => {
+      playSound('paper');
+      document.getElementById('s2Puzzle1').classList.add('hidden');
+      document.getElementById('s2Puzzle2').classList.remove('hidden');
+      initMonthCardsPuzzle();
+    });
+
+    // --- PUZZLE 2: PATEO FORCE FOR JULY (يوليو) ---
+    let monthDeck = [
+      { id: 'jan', name: 'يناير', target: false, out: false },
+      { id: 'mar', name: 'مارس', target: false, out: false },
+      { id: 'jul', name: 'يوليو', target: true, out: false },
+      { id: 'oct', name: 'أكتوبر', target: false, out: false },
+      { id: 'dec', name: 'ديسمبر', target: false, out: false }
+    ];
+    let canUserEliminate = true;
+
+    function initMonthCardsPuzzle() {
+      monthDeck.forEach(m => m.out = false);
+      canUserEliminate = true;
+      document.getElementById('pateoInstruction').classList.remove('hidden');
+      document.getElementById('monthRevealBox').classList.add('hidden');
+      document.getElementById('patrickPateoComment').textContent = '';
+      renderMonthDeck();
+    }
+
+    function renderMonthDeck() {
+      const container = document.getElementById('monthCardsContainer');
+      container.innerHTML = '';
+
+      monthDeck.forEach(card => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = card.out || !canUserEliminate;
+
+        if (card.out) {
+          btn.className = "py-5 px-2 rounded-xl bg-paperAged/40 border border-[#D8CCB4] text-inkMuted/40 line-through font-amiri text-xl cursor-not-allowed";
+          btn.textContent = card.name;
+        } else {
+          btn.className = "py-5 px-2 rounded-xl bg-[#FAF7F0] hover:border-crimson hover:-translate-y-1 border-2 border-[#C8BA9E] text-ink font-amiri text-2xl font-bold shadow-card transition cursor-pointer";
+          btn.textContent = card.name;
+          btn.addEventListener('click', () => onMonthCardClick(card.id));
+        }
+        container.appendChild(btn);
+      });
+    }
+
+    function onMonthCardClick(id) {
+      if (!canUserEliminate) return;
+      const commentEl = document.getElementById('patrickPateoComment');
+      const chosen = monthDeck.find(m => m.id === id);
+
+      if (chosen.target) {
+        // Intercept if she clicks July so July is always preserved
+        playSound('brass');
+        const other = monthDeck.find(m => !m.out && !m.target);
+        if (other) {
+          other.out = true;
+          commentEl.textContent = `باتريك: «لاحظتُ ترددكِ عند "يوليو"... لذا سأستبعد "${other.name}" بدلاً منه!»`;
+        }
+      } else {
+        playSound('paper');
+        chosen.out = true;
+        commentEl.textContent = `استبعدتِ "${chosen.name}". الآن دوري لقراءة الطاولة...`;
+      }
+
+      renderMonthDeck();
+      if (monthDeck.filter(m => !m.out).length <= 1) {
+        completeMonthPuzzle();
+        return;
+      }
+
+      canUserEliminate = false;
+      renderMonthDeck();
+      setTimeout(() => {
+        const nonTargets = monthDeck.filter(m => !m.out && !m.target);
+        if (nonTargets.length > 0) {
+          const drop = nonTargets[0];
+          drop.out = true;
+          playSound('paper');
+          commentEl.textContent = `باتريك: «عيناكِ لم تتوقفا عند "${drop.name}"، لذا سنستبعده. اختاري بطاقة أخرى لاستبعادها.»`;
+        }
+        renderMonthDeck();
+        if (monthDeck.filter(m => !m.out).length <= 1) {
+          completeMonthPuzzle();
+        } else {
+          canUserEliminate = true;
+          renderMonthDeck();
+        }
+      }, 800);
+    }
+
+    function completeMonthPuzzle() {
+      playSound('teacup');
+      document.getElementById('pateoInstruction').classList.add('hidden');
+      document.getElementById('monthRevealBox').classList.remove('hidden');
+      const tag2 = document.getElementById('clueTag2');
+      tag2.textContent = 'الشهر: يوليو';
+      tag2.className = 'px-3 py-1 rounded bg-crimson text-paper';
+    }
+
+    document.getElementById('nextToPuzzle3Btn').addEventListener('click', () => {
+      playSound('paper');
+      document.getElementById('s2Puzzle2').classList.add('hidden');
+      document.getElementById('s2Puzzle3').classList.remove('hidden');
+      startBrassDials();
+    });
+
+    // --- PUZZLE 3: BRASS COMBINATION DIALS -> 2024 ---
+    const yearDigits = [2, 0, 2, 4];
+    let dialTimers = [null, null, null, null];
+    let dialLocked = [false, false, false, false];
+
+    function startBrassDials() {
+      document.getElementById('yearRevealBox').classList.add('hidden');
+      for (let i = 0; i < 4; i++) {
+        dialLocked[i] = false;
+        const dEl = document.getElementById(`brassDial${i}`);
+        const bEl = document.getElementById(`brassBtn${i}`);
+        dEl.className = "w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-[#FAF7F0] border-2 border-brass flex items-center justify-center font-amiri text-4xl font-bold text-ink shadow-inner";
+        bEl.disabled = false;
+        bEl.textContent = "أوقفي";
+        bEl.classList.remove('opacity-40', 'cursor-not-allowed');
+
+        let val = (i * 2 + 1) % 10;
+        dialTimers[i] = setInterval(() => {
+          val = (val + 1) % 10;
+          dEl.textContent = val;
+        }, 80 + i * 15);
+      }
+    }
+
+    window.lockBrassDial = function(idx) {
+      if (dialLocked[idx]) return;
+      dialLocked[idx] = true;
+      clearInterval(dialTimers[idx]);
+      playSound('brass');
+
+      const dEl = document.getElementById(`brassDial${idx}`);
+      const bEl = document.getElementById(`brassBtn${idx}`);
+      dEl.textContent = yearDigits[idx];
+      dEl.className = "w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-crimson/10 border-2 border-crimson flex items-center justify-center font-amiri text-4xl font-bold text-crimson shadow-inner";
+      bEl.disabled = true;
+      bEl.textContent = "مُثبّت";
+      bEl.classList.add('opacity-40', 'cursor-not-allowed');
+
+      if (dialLocked.every(Boolean)) {
+        setTimeout(() => {
+          playSound('teacup');
+          document.getElementById('yearRevealBox').classList.remove('hidden');
+          const tag3 = document.getElementById('clueTag3');
+          tag3.textContent = 'السنة: 2024';
+          tag3.className = 'px-3 py-1 rounded bg-crimson text-paper';
+        }, 300);
+      }
+    };
+
+    /* ---------------------------------------------------------------------
+     * 7. STAGE 3: LIVE ELAPSED COUNTER & WAX SEAL CRACK
+     * ------------------------------------------------------------------- */
+    let elapsedInterval = null;
+    function startLiveElapsedCounter() {
+      const start = new Date('2024-07-14T00:00:00');
+      function update() {
+        const now = new Date();
+        const diff = Math.max(0, now - start);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        document.getElementById('liveElapsedCounter').textContent =
+          `${days.toLocaleString('ar-EG')} يوماً و ${hours.toLocaleString('ar-EG')} ساعة و ${mins.toLocaleString('ar-EG')} دقيقة و ${secs.toLocaleString('ar-EG')} ثانية`;
+      }
+      update();
+      if (elapsedInterval) clearInterval(elapsedInterval);
+      elapsedInterval = setInterval(update, 1000);
+    }
+
+    document.getElementById('crackLetterSealBtn').addEventListener('click', () => {
+      playSound('wax');
+      document.getElementById('closedEnvelopeBox').classList.add('hidden');
+      const letterSheet = document.getElementById('openedLetterSheet');
+      letterSheet.classList.remove('hidden');
+      renderGiftStrings();
+      startBirthdaySongOnSealBreak();
+    });
+
+    /* ---------------------------------------------------------------------
+     * 8. STAGE TRANSITION WIRING
+     * ------------------------------------------------------------------- */
+    document.getElementById('breakCoverSealBtn').addEventListener('click', () => {
+      playSound('wax');
+      document.getElementById('s1Test1').classList.remove('hidden');
+      document.getElementById('s1Test2').classList.add('hidden');
+      document.getElementById('s1Test3').classList.add('hidden');
+      document.getElementById('s1ProfileReport').classList.add('hidden');
+      document.getElementById('s1StepBadge').textContent = 'الاختبار ١ من ٣';
+      openDossierPage(1);
+    });
+
+    document.getElementById('goToStage2Btn').addEventListener('click', () => {
+      document.getElementById('s2Puzzle1').classList.remove('hidden');
+      document.getElementById('s2Puzzle2').classList.add('hidden');
+      document.getElementById('s2Puzzle3').classList.add('hidden');
+      initMatrixPuzzle();
+      openDossierPage(2);
+    });
+
+    document.getElementById('goToStage3Btn').addEventListener('click', () => {
+      document.getElementById('closedEnvelopeBox').classList.remove('hidden');
+      document.getElementById('openedLetterSheet').classList.add('hidden');
+      startLiveElapsedCounter();
+      openDossierPage(3);
+    });
+
+    document.getElementById('restartAllBtn').addEventListener('click', () => {
+      ['clueTag1', 'clueTag2', 'clueTag3'].forEach((id, i) => {
+        const labels = ['اليوم: ؟؟', 'الشهر: ؟؟', 'السنة: ؟؟؟؟'];
+        const el = document.getElementById(id);
+        el.textContent = labels[i];
+        el.className = 'px-3 py-1 rounded bg-paperAged border border-[#C8BA9E] text-inkMuted';
+      });
+      openDossierPage(0);
+    });
+
+    /* ---------------------------------------------------------------------
+     * 9. SENDER MODAL & STANDALONE HTML EXPORT
+     * ------------------------------------------------------------------- */
+    const senderModal = document.getElementById('senderModal');
+    const modalNotice = document.getElementById('modalNotice');
+
+    function showNotice(txt) {
+      modalNotice.textContent = txt;
+      modalNotice.classList.remove('hidden');
+      setTimeout(() => modalNotice.classList.add('hidden'), 4000);
+    }
+
+    function refreshMp3BadgeUI() {
+      const badge = document.getElementById('mp3EmbeddedBadge');
+      const clearBtn = document.getElementById('clearMp3Btn');
+      if (activeData.embeddedAudioDataUrl) {
+        badge.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('fieldMp3Upload').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 12 * 1024 * 1024) {
+        showNotice("يفضّل اختيار ملف MP3 بحجم أقل من 12 ميجابايت لسهولة الإرسال.");
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        activeData.embeddedAudioDataUrl = ev.target.result;
+        refreshMp3BadgeUI();
+        showNotice("✓ تم دمج ملف الأغنية بنجاح! سيعمل تلقائياً بدون إنترنت.");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('clearMp3Btn').addEventListener('click', () => {
+      activeData.embeddedAudioDataUrl = "";
+      document.getElementById('fieldMp3Upload').value = "";
+      if (offlineAudioEl) {
+        offlineAudioEl.pause();
+        offlineAudioEl = null;
+      }
+      refreshMp3BadgeUI();
+      showNotice("تم حذف ملف الـ MP3 والعودة لرابط يوتيوب.");
+    });
+
+    document.getElementById('openSenderModalBtn').addEventListener('click', () => {
+      document.getElementById('fieldRecipientName').value = activeData.recipientName;
+      document.getElementById('fieldSenderName').value = activeData.senderSignOff;
+      document.getElementById('fieldBirthdayMessage').value = activeData.birthdayMessage;
+      document.getElementById('fieldYoutubeUrl').value = activeData.youtubeUrl;
+      refreshMp3BadgeUI();
+      senderModal.classList.remove('hidden');
+      senderModal.classList.add('flex');
+    });
+
+    document.getElementById('closeSenderModalBtn').addEventListener('click', () => {
+      senderModal.classList.add('hidden');
+      senderModal.classList.remove('flex');
+    });
+
+    senderModal.addEventListener('click', (e) => {
+      if (e.target === senderModal) {
+        senderModal.classList.add('hidden');
+        senderModal.classList.remove('flex');
+      }
+    });
+
+    function collectModalFields() {
+      activeData.recipientName = document.getElementById('fieldRecipientName').value.trim();
+      activeData.senderSignOff = document.getElementById('fieldSenderName').value.trim();
+      activeData.birthdayMessage = document.getElementById('fieldBirthdayMessage').value.trim() || GIFT_DATA.birthdayMessage;
+      activeData.youtubeUrl = document.getElementById('fieldYoutubeUrl').value.trim() || GIFT_DATA.youtubeUrl;
+      renderGiftStrings();
+    }
+
+    document.getElementById('saveAndCopyUrlBtn').addEventListener('click', () => {
+      collectModalFields();
+
+      try {
+        const url = new URL(window.location.href);
+        if (activeData.recipientName) url.searchParams.set('to', activeData.recipientName);
+        if (activeData.senderSignOff) url.searchParams.set('from', activeData.senderSignOff);
+        url.searchParams.set('msg', activeData.birthdayMessage);
+        url.searchParams.set('yt', activeData.youtubeUrl);
+
+        const ta = document.createElement('textarea');
+        ta.value = url.toString();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showNotice("✓ تم حفظ التعديلات ونسخ الرابط!");
+      } catch (err) {
+        showNotice("✓ تم حفظ التعديلات داخل الملف بنجاح!");
+      }
+    });
+
+    document.getElementById('exportHtmlFileBtn').addEventListener('click', () => {
+      collectModalFields();
+
+      try {
+        let htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const bakedConfig = `const GIFT_DATA = ${JSON.stringify(activeData, null, 2)};`;
+        htmlDoc = htmlDoc.replace(/const GIFT_DATA = \{[\s\S]*?\};/, bakedConfig);
+
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        const fileLabel = activeData.recipientName ? activeData.recipientName.replace(/\s+/g, '_') : '14_July_2024';
+        link.download = `ملف_استنتاج_${fileLabel}.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+
+        showNotice("✓ تم تحميل ملف الهدية المستقل! أرسله لها مباشرة.");
+      } catch (e) {
+        showNotice("حدث خطأ أثناء التحميل، جرب نسخ الرابط بدلاً من ذلك.");
+      }
+    });
+
+    /* ---------------------------------------------------------------------
+     * 10. INITIALIZATION ON WINDOW LOAD
+     * ------------------------------------------------------------------- */
+    window.onload = function () {
+      syncGiftDataFromUrl();
+      const introLine = "«تظنين أنكِ تخفين أفكاركِ خلف هدوئكِ المعتاد... دعيني أثبت لكِ العكس في ثلاث خطوات، وسأستخرج من ذاكرتكِ التاريخ الذي بدأ فيه كل شيء.»";
+      runTypewriter(document.getElementById('coverTypewriterText'), introLine, 22);
+    };
+  </script>
+</body>
+</html>
